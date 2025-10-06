@@ -3,7 +3,6 @@
   import katexify from "../katexify";
   import GradientDescentScatterplot from "./GradientDescentScatterplot.svelte";
   import GradientDescentErrorPlot from "./GradientDescentErrorPlot.svelte";
-  import Hidden from "./Hidden.svelte";
   import { tooltip } from "../tooltip";
   import { format } from "d3-format";
 
@@ -47,69 +46,7 @@
   >
 </div>
 
-<Hidden bind:shown bind:show>
-  <section class="gd-math">
-    <p class="body-text">
-      Gradient descent works as follows. We assume that we have some convex
-      function representing the error of our machine learning algorithm (in our
-      case, MSE). Gradient descent will iteratively update our model's
-      coefficients in the direction of our error functions minimum <span
-        class="info-tooltip"
-        title="Gradient descent won't always yield the best coefficients for our model, because it can sometimes 
-    get stuck in local minima (as opposed to global minima). Many extensions exist to help solve this problem."
-        use:tooltip
-      >
-        [&#8505;]
-      </span>.
-      <br /><br />
-      In our case, our model takes the form:
-      {@html katexify(
-        `\\begin{aligned} \\hat{y}=\\hat{\\beta_0} + \\hat{\\beta_1}x_1  \\end{aligned}`,
-        true
-      )}
-      and our error function takes the form:
-      {@html katexify(
-        `\\begin{aligned} MSE(\\hat{\\beta_0}, \\hat{\\beta_1}) = \\frac{1}{n} \\sum^{n}_{i=1}(y_i - \\hat{y_i})^2 \\\\
-        = \\frac{1}{n} \\sum^{n}_{i=1}(y_i - (\\hat{\\beta_0} + \\hat{\\beta_1}x_1 ))^2 \\end{aligned}`,
-        true
-      )}
 
-      Our goal is to find the coefficients, {@html katexify(`\\beta_0`, false)} and
-      {@html katexify(`\\beta_1`, false)}, to minimize the error function. To do
-      this, we'll use the gradient, which represents the direction that the function 
-      is increasing, and the rate at which it is increasing. Since we want to find
-      the minimum of this function, we can go in the opposite direction of where it's 
-      increasing. This is exactly what Gradient Descent does, it works by taking steps 
-      in the direction opposite of where our error function is increasing, proportional 
-      to the rate of change. To find the coefficients that minimize the function, we 
-      first calculate the derivatives of our error function is increasing. To find 
-      the coefficients that minimize first, calculate the derivatives of our loss 
-      function, MSE:
-      {@html katexify(
-        `\\frac{\\delta}{\\delta\\beta_i}MSE = \\begin{cases}
-        -\\frac{2}{n} \\sum^{n}_{i=1}(y_i - \\hat{y_i}) \\text{for i = 0} \\\\
-        -\\frac{2}{n} \\sum^{n}_{i=1}x_i(y_i - \\hat{y_i}) \\text{for i = 1}
-        \\end{cases}`,
-        true
-      )}
-
-      Now that we have the gradients for our error function (with respect
-      to each coefficient to be updated), we perform iterative updates:
-      {@html katexify(
-        `\\text{repeat until converge:} = \\begin{cases}
-         \\beta_0 = \\beta_0 - \\alpha (-\\frac{2}{n} \\sum^{n}_{i=1}(y_i - \\hat{y_i}))  \\\\
-         \\beta_1 = \\beta_1 - \\alpha (-\\frac{2}{n} x_i\\sum^{n}_{i=1}(y_i - \\hat{y_i})) 
-        \\end{cases}`,
-        true
-      )}
-
-      <br /><br />
-      Updating these values iteratively will yield coefficients of our model
-      that minimize error.
-      <br />
-    </p>
-  </section>
-</Hidden>
 
 <p class="body-text">
   <br />
