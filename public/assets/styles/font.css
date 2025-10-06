@@ -1,0 +1,72 @@
+
+
+/* Basic text fonts */
+body,
+html {
+  font-family: "Inter", "Roboto", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* For code or monospace text */
+code,
+pre,
+tt {
+  font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+}
+
+/* Optional headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+
+/*
+********************
+  Math fonts (KaTeX replacement)
+********************
+*/
+
+/* Use standard KaTeX webfont paths from CDN or local if available */
+@font-face {
+  font-family: "KaTeX_Main";
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/fonts/KaTeX_Main-Regular.woff2")
+       format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KaTeX_Main";
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/fonts/KaTeX_Main-Bold.woff2")
+       format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KaTeX_Math";
+  src: url("https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/fonts/KaTeX_Math-Italic.woff2")
+       format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* For math equations, fallback to KaTeX fonts if available */
+.math,
+.katex {
+  font-family: "KaTeX_Main", "Times New Roman", serif;
+}
+
+/*
+********************
+  Default fallbacks
+********************
+*/
+
+* {
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
